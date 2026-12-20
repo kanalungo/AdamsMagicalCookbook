@@ -1,0 +1,153 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cookbook}[2026/12/20 Core editorial styling for Project Cookbook]
+
+% --- Engine Guard (LuaLaTeX Only) ---
+\RequirePackage{iftex}
+\RequireLuaTeX
+
+% --- Language & Typography (LuaLaTeX) ---
+\RequirePackage[czech]{babel}
+\RequirePackage{fontspec}
+\RequirePackage{microtype}
+
+\IfFontExistsTF{TeX Gyre Pagella}{%
+  \setmainfont{TeX Gyre Pagella}%
+}{%
+  \setmainfont{Latin Modern Roman}%
+}
+\IfFontExistsTF{TeX Gyre Heros}{%
+  \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]%
+}{%
+  \setsansfont{Latin Modern Sans}[Scale=MatchLowercase]%
+}
+
+\linespread{1.08}
+
+% --- Page Geometry, Lists & Columns ---
+\RequirePackage[
+  a4paper,
+  top=25mm,
+  bottom=28mm,
+  left=24mm,
+  right=24mm
+]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{paracol}
+
+% --- Color Palette (Single Restrained Accent) ---
+\RequirePackage{xcolor}
+\definecolor{cookbookaccent}{HTML}{8C3B2B}
+
+% --- KOMA-Script Editorial Headings & Title Styling ---
+\setkomafont{disposition}{\sffamily\bfseries}
+\addtokomafont{chapter}{\color{cookbookaccent}}
+\addtokomafont{section}{\color{cookbookaccent}}
+\setkomafont{title}{\sffamily\bfseries\Huge\color{cookbookaccent}}
+\setkomafont{subtitle}{\normalfont\large\itshape\color{black!70}}
+\setkomafont{author}{\sffamily\large\color{black!80}}
+\setkomafont{date}{\sffamily\small\color{black!55}}
+\setkomafont{publishers}{\normalfont\normalsize\color{black!75}}
+
+\renewcommand*{\chapterheadstartvskip}{\vspace*{1.5\baselineskip}}
+\renewcommand*{\chapterformat}{\thechapter\autodot\enskip}
+
+% --- Synced Two-Column Recipe Environments ---
+\newcounter{recipephase}
+\newcommand{\cookbook@phasename}{}
+
+\newcommand{\cookbook@phaseheading}[1]{%
+  \noindent{\sffamily\bfseries\normalsize\color{cookbookaccent}%
+    #1.\therecipephase\enspace\cookbook@phasename\par}%
+  \nopagebreak[4]%
+  \vspace{0.3\baselineskip}%
+}
+
+\newenvironment{recipe}[3]{%
+  \setcounter{recipephase}{0}%
+  \par\noindent
+  \phantomsection
+  \addcontentsline{toc}{section}{#1}%
+  \markright{#1}%
+  {\sffamily\bfseries\LARGE\color{cookbookaccent}#1\par}%
+  \if\relax\detokenize{#2}\relax\else
+    \vspace{0.25\baselineskip}%
+    {\sffamily\small\color{black!60}Energetická hodnota (odhad): #2\par}%
+  \fi
+  \vspace{0.45\baselineskip}%
+  \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
+  \if\relax\detokenize{#3}\relax\else
+    \vspace{0.55\baselineskip}%
+    \noindent #3\par
+  \fi
+  \vspace{0.85\baselineskip}%
+  \columnratio{0.35}%
+  \setlength{\columnsep}{18pt}%
+  \begin{paracol}{2}%
+    \noindent{\sffamily\bfseries\large\color{cookbookaccent}1.\enspace Ingredience\par}%
+    \vspace{0.2\baselineskip}%
+    \noindent{\color{black!20}\rule{\linewidth}{0.4pt}}\par
+    \switchcolumn
+    \noindent{\sffamily\bfseries\large\color{cookbookaccent}2.\enspace Postup\par}%
+    \vspace{0.2\baselineskip}%
+    \noindent{\color{black!20}\rule{\linewidth}{0.4pt}}\par
+  \end{paracol}%
+}{%
+  \clearpage
+}
+
+\newenvironment{recipestep}[1]{%
+  \def\cookbook@phasename{#1}%
+  \stepcounter{recipephase}%
+  \ifnum\value{recipephase}=1
+    \par\nobreak\vskip 0.45\baselineskip
+  \else
+    \par\vspace{0.85\baselineskip}%
+  \fi
+  \begin{paracol}{2}%
+    \cookbook@phaseheading{1}%
+}{%
+  \end{paracol}%
+}
+
+\newenvironment{ingredients}{%
+  \begin{itemize}[%
+    leftmargin=*,
+    label=\textcolor{cookbookaccent}{\textbullet},
+    labelsep=0.45em,
+    itemsep=0.2\baselineskip,
+    parsep=0pt,
+    topsep=0pt,
+    partopsep=0pt,
+    before=\small\raggedright
+  ]%
+}{%
+  \end{itemize}%
+}
+
+\AddToHook{env/steps/before}{\switchcolumn[1]}
+
+\newenvironment{steps}{%
+  \cookbook@phaseheading{2}%
+  \begin{enumerate}[%
+    leftmargin=*,
+    label=\textcolor{cookbookaccent}{\sffamily\bfseries\arabic*.},
+    labelsep=0.55em,
+    itemsep=0.35\baselineskip,
+    parsep=0pt,
+    topsep=0pt,
+    partopsep=0pt
+  ]%
+}{%
+  \end{enumerate}%
+}
+
+% --- Hyperlinks (Loaded Last) ---
+\RequirePackage[
+  pdfusetitle,
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=cookbookaccent,
+  citecolor=cookbookaccent
+]{hyperref}
+
+\endinput
