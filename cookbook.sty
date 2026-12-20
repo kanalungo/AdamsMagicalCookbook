@@ -48,8 +48,47 @@
 \setkomafont{date}{\sffamily\small\color{black!55}}
 \setkomafont{publishers}{\normalfont\normalsize\color{black!75}}
 
+% --- Title-Page-Style Cuisine Chapter Dividers ---
+\newif\ifcookbook@dividerpage
+\let\cookbook@chapterflavor\@empty
+\newcommand{\chapterflavortext}[1]{\gdef\cookbook@chapterflavor{#1}}
+
 \renewcommand*{\chapterheadstartvskip}{\vspace*{1.5\baselineskip}}
 \renewcommand*{\chapterformat}{\thechapter\autodot\enskip}
+
+\renewcommand*{\chapterlinesformat}[3]{%
+  \if\relax\detokenize{#2}\relax
+    \global\cookbook@dividerpagefalse
+    #3\par
+  \else
+    \global\cookbook@dividerpagetrue
+    \thispagestyle{empty}%
+    \vspace*{\stretch{1}}%
+    {\centering
+      {\sffamily\bfseries\Huge\color{cookbookaccent}#3\par}%
+      \ifx\cookbook@chapterflavor\@empty\else
+        \vspace{0.7\baselineskip}%
+        \parbox{0.78\linewidth}{%
+          \centering\normalfont\large\itshape\color{black!70}%
+          \cookbook@chapterflavor
+        }\par
+      \fi
+      \vspace{0.9\baselineskip}%
+      {\color{cookbookaccent!55}\rule{0.32\linewidth}{0.6pt}\par}%
+    }%
+    \global\let\cookbook@chapterflavor\@empty
+    \vspace*{\stretch{1.35}}%
+  \fi
+}
+
+\renewcommand*{\chapterheadendvskip}{%
+  \ifcookbook@dividerpage
+    \global\cookbook@dividerpagefalse
+    \clearpage
+  \else
+    \vspace*{1.5\baselineskip}%
+  \fi
+}
 
 % --- Synced Two-Column Recipe Environments ---
 \newcounter{recipephase}
