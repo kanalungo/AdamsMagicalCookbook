@@ -185,6 +185,18 @@
   {\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
 }
 
+% --- Running Headers, Footers & TOC Pagination ---
+\RequirePackage[automark]{scrlayer-scrpage}
+\automark{chapter}
+\clearpairofpagestyles
+\ihead{\leftmark}
+\cfoot*{\pagemark}
+\pagestyle{scrheadings}
+
+\BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
+\AfterTOCHead[toc]{\thispagestyle{empty}}
+\AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
+
 % --- Hyperlinks (Loaded Last) ---
 \RequirePackage[
   pdfusetitle,
