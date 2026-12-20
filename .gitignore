@@ -1,0 +1,24 @@
+# LaTeX / LuaLaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.idx
+*.ilg
+*.ind
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+
+# Windows & editor clutter
+Thumbs.db
+Desktop.ini
+.vscode/
