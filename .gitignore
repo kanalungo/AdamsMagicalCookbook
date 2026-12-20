@@ -22,3 +22,7 @@
 Thumbs.db
 Desktop.ini
 .vscode/
+
+# Pdf
+*.pdf
+!cookbook.pdf
