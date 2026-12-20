@@ -8,7 +8,7 @@
 % --- Language & Typography (LuaLaTeX) ---
 \RequirePackage[czech]{babel}
 \RequirePackage{fontspec}
-\RequirePackage{microtype}
+\RequirePackage[nopatch=item]{microtype}
 
 \IfFontExistsTF{TeX Gyre Pagella}{%
   \setmainfont{TeX Gyre Pagella}%
@@ -139,6 +139,11 @@
   ]%
 }{%
   \end{enumerate}%
+}
+
+\newcommand{\recipetip}[1]{%
+  \par\medskip\noindent
+  {\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
 }
 
 % --- Hyperlinks (Loaded Last) ---
