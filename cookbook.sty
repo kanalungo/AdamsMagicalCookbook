@@ -66,15 +66,17 @@
     \vspace*{\stretch{1}}%
     {\centering
       {\sffamily\bfseries\Huge\color{cookbookaccent}#3\par}%
+      \nointerlineskip
+      \vspace{0.95\baselineskip}%
+      {\color{cookbookaccent!55}\rule{0.32\linewidth}{0.6pt}\par}%
       \ifx\cookbook@chapterflavor\@empty\else
-        \vspace{0.7\baselineskip}%
+        \nointerlineskip
+        \vspace{1.15\baselineskip}%
         \parbox{0.78\linewidth}{%
           \centering\normalfont\large\itshape\color{black!70}%
           \cookbook@chapterflavor
         }\par
       \fi
-      \vspace{0.9\baselineskip}%
-      {\color{cookbookaccent!55}\rule{0.32\linewidth}{0.6pt}\par}%
     }%
     \global\let\cookbook@chapterflavor\@empty
     \vspace*{\stretch{1.35}}%
