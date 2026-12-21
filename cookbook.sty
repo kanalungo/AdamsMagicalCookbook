@@ -23,13 +23,13 @@
 
 \linespread{1.08}
 
-% --- Page Geometry, Lists & Columns ---
+% --- Page Geometry, Lists, Columns & Vector Frame ---
 \RequirePackage[
   a4paper,
-  top=25mm,
-  bottom=28mm,
-  left=24mm,
-  right=24mm
+  top=20mm,
+  bottom=22mm,
+  left=20mm,
+  right=20mm
 ]{geometry}
 \RequirePackage{enumitem}
 \RequirePackage{paracol}
@@ -147,7 +147,7 @@
   \noindent{\sffamily\bfseries\normalsize\color{cookbookaccent}%
     \therecipephase\enspace\cookbook@phasename\par}%
   \nopagebreak[4]%
-  \vspace{0.3\baselineskip}%
+  \vspace{0.2\baselineskip}%
 }
 
 \newenvironment{recipe}[3]{%
@@ -158,17 +158,17 @@
   \markright{#1}%
   {\sffamily\bfseries\LARGE\color{cookbookaccent}#1\par}%
   \if\relax\detokenize{#2}\relax\else
-    \vspace{0.25\baselineskip}%
+    \vspace{0.2\baselineskip}%
     \noindent{\sffamily\small\color{black!60}Energetická hodnota: #2\par}%
   \fi
-  \vspace{0.45\baselineskip}%
+  \vspace{0.35\baselineskip}%
   \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
   \if\relax\detokenize{#3}\relax\else
-    \vspace{0.55\baselineskip}%
+    \vspace{0.4\baselineskip}%
     \noindent #3\par
   \fi
-  \vspace{0.85\baselineskip}%
-  \columnratio{0.35}%
+  \vspace{0.6\baselineskip}%
+  \columnratio{0.40}%
   \setlength{\columnsep}{18pt}%
   \begin{paracol}{2}%
     \noindent{\sffamily\bfseries\large\color{cookbookaccent}Ingredience\par}%
@@ -187,9 +187,9 @@
   \def\cookbook@phasename{#1}%
   \stepcounter{recipephase}%
   \ifnum\value{recipephase}=1
-    \par\nobreak\vskip 0.45\baselineskip
+    \par\nobreak\vskip 0.3\baselineskip
   \else
-    \par\vspace{0.85\baselineskip}%
+    \par\vspace{0.55\baselineskip}%
   \fi
   \begin{paracol}{2}%
     \cookbook@phaseheading
@@ -220,7 +220,7 @@
     leftmargin=*,
     label=\textcolor{cookbookaccent}{\sffamily\bfseries\therecipephase.\arabic*},
     labelsep=0.55em,
-    itemsep=0.35\baselineskip,
+    itemsep=0.2\baselineskip,
     parsep=0pt,
     topsep=0pt,
     partopsep=0pt
@@ -230,10 +230,10 @@
 }
 
 \newcommand{\recipetip}[1]{%
-  \par\bigskip
+  \par\medskip
   \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
   \nopagebreak[4]%
-  \vspace{0.55\baselineskip}%
+  \vspace{0.4\baselineskip}%
   \noindent{\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
 }
 
