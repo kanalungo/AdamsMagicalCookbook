@@ -26,7 +26,6 @@ Desktop.ini
 # Ignore raw SVG source assets
 *.svg
 
-# Compiled PDFs: track cookbook.pdf and vector assets in img/
+# Compiled PDF (track cookbook.pdf only)
 *.pdf
 !cookbook.pdf
-!img/*.pdf
