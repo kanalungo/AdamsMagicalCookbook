@@ -246,6 +246,19 @@
 \cfoot*{\pagemark}
 \pagestyle{scrheadings}
 
+\RedeclareSectionCommand[%
+  tocnumwidth=0pt,
+  tocindent=0pt,
+  tocpagenumberbox=\@gobble
+]{chapter}
+\renewcommand*{\addchaptertocentry}[2]{%
+  \addtocentrydefault{chapter}{}{#2}%
+}
+
+\BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
+\AfterTOCHead[toc]{\thispagestyle{empty}}
+\AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
+
 \BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
 \AfterTOCHead[toc]{\thispagestyle{empty}}
 \AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
