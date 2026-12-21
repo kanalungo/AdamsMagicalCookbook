@@ -112,7 +112,7 @@
   {\sffamily\bfseries\LARGE\color{cookbookaccent}#1\par}%
   \if\relax\detokenize{#2}\relax\else
     \vspace{0.25\baselineskip}%
-    {\sffamily\small\color{black!60}Energetická hodnota (odhad): #2\par}%
+    \noindent{\sffamily\small\color{black!60}Energetická hodnota: #2\par}%
   \fi
   \vspace{0.45\baselineskip}%
   \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
@@ -183,8 +183,11 @@
 }
 
 \newcommand{\recipetip}[1]{%
-  \par\bigskip\noindent
-  {\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
+  \par\bigskip
+  \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
+  \nopagebreak[4]%
+  \vspace{0.55\baselineskip}%
+  \noindent{\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
 }
 
 % --- Running Headers, Footers & TOC Pagination ---
