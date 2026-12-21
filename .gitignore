@@ -23,6 +23,10 @@ Thumbs.db
 Desktop.ini
 .vscode/
 
-# Pdf
+# Ignore raw SVG source assets
+*.svg
+
+# Compiled PDFs: track cookbook.pdf and vector assets in img/
 *.pdf
 !cookbook.pdf
+!img/*.pdf
