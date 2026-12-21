@@ -14,13 +14,6 @@
 
 \tableofcontents
 
-%----------------------------------
-% China Dishes
-
-\chapterflavortext{Rozpálená pánev, křupavá kůrka a rychlé glazury, po kterých zapomenete na rozvoz i telefon. Sladko-slané kombinace se zázvorem, česnekem a chilli, které jsou na stole dřív, než stihne vystydnout rýže.}
-\chapter{Čínská kuchyně}
-\input{recipes/china/HoneyCrispyChilliBeef}
-
 %---------------------------------
 % India Dishes
 \chapterflavortext{Kde obyčejné koření nestačí a každá pánev voní tak, že sousedé začnou podezřívavě nakukovat přes plot. Ohnivé omáčky, trpělivě restované základy a poctivá dávka tepla do všedních dnů.}
@@ -28,18 +21,18 @@
 \input{recipes/india/Vindaloo}
 
 % Indian Side-Dishes
-%\input{recipes/india/sides/LemonRice}
+\recipegroup{Přílohy}
 \input{recipes/india/sides/LemonRiceCrispyOnion}
-%\input{recipes/india/sides/JeeraRice}
-%\input{recipes/india/sides/CoconutRice}
-
+% \input{recipes/india/sides/LemonRice}
+% \input{recipes/india/sides/JeeraRice}
+% \input{recipes/india/sides/CoconutRice}
 
 %----------------------------------
-% Peru Dishes
+% China Dishes
 
-\chapterflavortext{Uzená paprika, římský kmín, limetka a pořádná hrst čerstvého koriandru. Vůně street foodu z peruánských ulic přímo z vaší trouby.}
-\chapter{Peruánská kuchyně}
-\input{recipes/peru/PolloALaBrasa}
+\chapterflavortext{Rozpálená pánev, křupavá kůrka a rychlé glazury, po kterých zapomenete na rozvoz i telefon. Sladko-slané kombinace se zázvorem, česnekem a chilli, které jsou na stole dřív, než stihne vystydnout rýže.}
+\chapter{Čínská kuchyně}
+\input{recipes/china/HoneyCrispyChilliBeef}
 
 %----------------------------------
 % Thailand Dishes
@@ -49,11 +42,21 @@
 \input{recipes/thailand/PadKeeMao}
 
 %----------------------------------
+% Peru Dishes
+
+\chapterflavortext{Uzená paprika, římský kmín, limetka a pořádná hrst čerstvého koriandru. Vůně street foodu z peruánských ulic přímo z vaší trouby.}
+\chapter{Peruánská kuchyně}
+\input{recipes/peru/PolloALaBrasa}
+
+%----------------------------------
 % Next Country Dishes
 
 % Další kuchyně přidávej stejným vzorem:
 % \chapterflavortext{Krátký úvodní text ke kuchyni.}
 % \chapter{Název kuchyně}
 % \input{recipes/<kuchyne>/<recept>}
+% Pro přílohy v rámci kapitoly:
+% \recipegroup{Přílohy}
+% \input{recipes/<kuchyne>/sides/<priloha>}
 
 \end{document}

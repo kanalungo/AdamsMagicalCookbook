@@ -110,7 +110,9 @@
 \newif\ifcookbook@dividerpage
 \let\cookbook@chapterflavor\@empty
 \let\cookbook@tmpflavor\@empty
+\let\cookbook@recipegroup\@empty
 \newcommand{\chapterflavortext}[1]{\gdef\cookbook@chapterflavor{#1}}
+\newcommand{\recipegroup}[1]{\gdef\cookbook@recipegroup{#1}}
 
 \renewcommand*{\chapterheadstartvskip}{\vspace*{1.5\baselineskip}}
 \renewcommand*{\chapterformat}{\thechapter\autodot\enskip}
@@ -124,6 +126,7 @@
     \thispagestyle{empty}%
     \global\let\cookbook@tmpflavor\cookbook@chapterflavor
     \global\let\cookbook@chapterflavor\@empty
+    \global\let\cookbook@recipegroup\@empty
     \cookbook@drawpageframe
     \cookbook@drawtitleblock{#3}{\cookbook@tmpflavor}%
     \null\par
@@ -242,7 +245,7 @@
 \automark{chapter}
 \renewcommand*{\chaptermarkformat}{}
 \clearpairofpagestyles
-\ihead{\leftmark}
+\ihead{\leftmark\ifx\cookbook@recipegroup\@empty\else\enspace–\enspace\cookbook@recipegroup\fi}
 \cfoot*{\pagemark}
 \pagestyle{scrheadings}
 
@@ -254,10 +257,6 @@
 \renewcommand*{\addchaptertocentry}[2]{%
   \addtocentrydefault{chapter}{}{#2}%
 }
-
-\BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
-\AfterTOCHead[toc]{\thispagestyle{empty}}
-\AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
 
 \BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
 \AfterTOCHead[toc]{\thispagestyle{empty}}
