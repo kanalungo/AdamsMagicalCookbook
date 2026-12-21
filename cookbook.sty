@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cookbook}[2026/12/20 Core editorial styling for Project Cookbook]
+\ProvidesPackage{cookbook}[2026/12/21 Core editorial styling for Project Cookbook]
 
 % --- Engine Guard (LuaLaTeX Only) ---
 \RequirePackage{iftex}
@@ -155,7 +155,6 @@
   \par\noindent
   \phantomsection
   \addcontentsline{toc}{section}{#1}%
-  \markright{#1}%
   {\sffamily\bfseries\LARGE\color{cookbookaccent}#1\par}%
   \if\relax\detokenize{#2}\relax\else
     \vspace{0.2\baselineskip}%
@@ -223,7 +222,8 @@
     itemsep=0.2\baselineskip,
     parsep=0pt,
     topsep=0pt,
-    partopsep=0pt
+    partopsep=0pt,
+    before=\small
   ]%
 }{%
   \end{enumerate}%
