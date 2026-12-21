@@ -20,6 +20,23 @@
 }{%
   \setsansfont{Latin Modern Sans}[Scale=MatchLowercase]%
 }
+\IfFontExistsTF{Playwrite IE}{%
+  \newfontfamily\cookbook@titlefont{Playwrite IE}[%
+    BoldFont=*,
+    ItalicFont=*,
+    BoldItalicFont=*
+  ]%
+}{%
+  \IfFontExistsTF{PlaywriteIE-Regular.ttf}{%
+    \newfontfamily\cookbook@titlefont{PlaywriteIE-Regular.ttf}[%
+      BoldFont=*,
+      ItalicFont=*,
+      BoldItalicFont=*
+    ]%
+  }{%
+    \newcommand{\cookbook@titlefont}{\sffamily\bfseries}%
+  }%
+}
 
 \linespread{1.08}
 
@@ -41,7 +58,7 @@
 
 % --- KOMA-Script Editorial Headings & Title Styling ---
 \setkomafont{disposition}{\sffamily\bfseries}
-\addtokomafont{chapter}{\color{cookbookaccent}}
+\setkomafont{chapter}{\normalfont\huge\cookbook@titlefont\color{cookbookaccent}}
 \addtokomafont{section}{\color{cookbookaccent}}
 \setkomafont{title}{\sffamily\bfseries\Huge\color{cookbookaccent}}
 \setkomafont{subtitle}{\normalfont\large\itshape\color{black!70}}
@@ -79,15 +96,15 @@
       \put(105,-132){\makebox(0,0){%
         \parbox[c]{\textwidth}{%
           \centering
-          {\sffamily\bfseries\Huge\color{cookbookaccent}#1\par}%
+          {\normalfont\cookbook@titlefont\Huge\color{cookbookaccent}#1\par}%
           \nointerlineskip
           \vspace{0.95\baselineskip}%
           {\color{cookbookaccent!55}\rule{0.32\textwidth}{0.6pt}\par}%
           \if\relax\detokenize\expandafter{#2}\relax\else
             \nointerlineskip
             \vspace{1.15\baselineskip}%
-            \parbox{0.78\textwidth}{%
-              \centering\normalfont\large\itshape\color{black!70}%
+            \parbox{0.82\textwidth}{%
+              \centering\normalfont\cookbook@titlefont\normalsize\linespread{1.35}\selectfont\color{black!70}%
               #2%
             }\par
           \fi
@@ -157,8 +174,8 @@
   \setcounter{recipephase}{0}%
   \par\noindent
   \phantomsection
-  \addcontentsline{toc}{section}{#1}%
-  {\sffamily\bfseries\LARGE\color{cookbookaccent}#1\par}%
+  \addcontentsline{toc}{section}{\texorpdfstring{\protect\MakeUppercase{#1}}{#1}}%
+  {\normalfont\cookbook@titlefont\LARGE\color{cookbookaccent}\MakeUppercase{#1}\par}%
   \if\relax\detokenize{#2}\relax\else
     \vspace{0.2\baselineskip}%
     \noindent{\sffamily\small\color{black!60}Energetická hodnota: #2\par}%
@@ -249,13 +266,14 @@
 \cfoot*{\pagemark}
 \pagestyle{scrheadings}
 
+\renewcaptionname{czech}{\contentsname}{OBSAH}
 \RedeclareSectionCommand[%
   tocnumwidth=0pt,
   tocindent=0pt,
   tocpagenumberbox=\@gobble
 ]{chapter}
 \renewcommand*{\addchaptertocentry}[2]{%
-  \addtocentrydefault{chapter}{}{#2}%
+  \addtocentrydefault{chapter}{}{\texorpdfstring{\protect\MakeUppercase{#2}}{#2}}%
 }
 
 \BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
