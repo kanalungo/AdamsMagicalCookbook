@@ -42,17 +42,18 @@ Match the tone of a modern, witty, down-to-earth Czech cookbook:
 - **1-to-1 Phase Mapping (`1.x` ↔ `2.x`):**
   - Split every recipe into logical cooking phases (`recipestep`), e.g. *Masala*, *Marináda*, *Omáčka*, *Citronová rýže*.
   - Put ONLY ingredients used in that exact phase inside that `recipestep`'s `ingredients` block.
-- **Explicit Ingredients Inside Instructions (Mandatory):**
-  - NEVER skip naming ingredients inside `steps` just because they appear in `ingredients`.
-  - Keep instructions complete, calm, and readable (NOT telegraphed), naming ingredients directly in action.
-  - **Spice-Mix Exception:** If a `recipestep` combines multiple spices into a mix, instructions may refer to it concisely by group name (e.g., *"připravenou směs koření"*, *"nadrcené koření"*).
+- **Ingredients Inside Instructions (Natural, Where Appropriate):**
+  - Strike a readable middle ground: do NOT strip steps down to cryptic pointers (avoid *"vše z 1.1 smíchejte"*), and do NOT mechanically repeat every single ingredient or exact weight from the left column.
+  - **Name ingredients explicitly** when they enter at a distinct moment, need different handling, affect timing/heat, or could be confused with another item (e.g., *"přidejte cibuli a restujte dozlatova"*, *"vmíchejte česnek a zázvor"*).
+  - **Group or shorten naturally** when items go in together or were pre-combined (e.g., *"připravenou směs koření"*, *"nadrcené koření"*, *"marinádu"*, *"zbytek bylinek"*).
+  - Omit repeating amounts/prep descriptions inside steps unless clarifying a **split quantity** or preventing a mistake (e.g., *"polovinu másla"*, *"2–3 lžíce citronové šťávy"*).
 - **35% Narrow-Column Ingredient Discipline:**
   - Natural Czech genitive phrasing kept crisp for 35% left column (e.g., `2 lžičky celého římského kmínu`, `5 cm čerstvého zázvoru`, `200 g cibule, najemno`, `sůl` when to taste).
 
 ## 3. Translation, Fact Lock & Units (EN→CZ + CZ→CZ)
 - **Strict Fact Lock:** NEVER invent, drop, or silently alter ingredient amounts, ratios, times, temperatures, or technique notes. Flag gaps with `% TODO: verify <item>`.
 - **EN → CZ Culinary Translation:** Idiomatic Czech kitchen vocabulary—never English calques (`simmer` → *táhnout / mírně probublávat*, `sauté` → *zpěnit / krátce orestovat*, `mince` → *nasekat najemno*, `clove` → *stroužek*, `cilantro` → *čerstvý koriandr*, `scallions` → *jarní cibulka*, `heavy cream` → *smetana ke šlehání*, `baking sheet` → *plech*).
-- **CZ → CZ Polish:** Preserve author's natural Czech warmth while fixing typos, unifying imperative voice, aligning `1.x`↔`2.x` phases, and ensuring ingredients appear in steps.
+- **CZ → CZ Polish:** Preserve author's natural Czech warmth while fixing typos, unifying imperative voice, aligning `1.x`↔`2.x` phases, and keeping ingredient references natural.
 - **Unit Policy (Metric Standard):**
   - Use `g`, `kg`, `ml`, `l`, `°C`, `min`, `lžíce`, `lžička`, `špetka`, `ks`.
   - Convert `°F` → `°C` (nearest 5 °C) and `oz`/`lb`/`in` → `g`/`ml`/`cm`.

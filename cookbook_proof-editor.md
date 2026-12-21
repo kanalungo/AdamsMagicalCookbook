@@ -13,7 +13,7 @@ Check input against ALL rules and fix surgically:
 3. **Structural & 1-to-1 Phase Parity:**
    - Valid `recipe` → `recipestep` → `ingredients` + `steps` nesting.
    - Every ingredient listed in `1.N` is actually used in `2.N` (no orphaned ingredients or phase mismatches).
-   - Every ingredient from `ingredients` is explicitly named inside `steps` (exceptions ONLY for grouped spice mixes).
+   - Ingredients appear inside `steps` where appropriate: flag overly vague steps that hide distinct additions/actions (e.g., *"smíchejte vše z 1.1"*), AND flag robotic walls of repeated weights/ingredient lists where natural grouping (e.g., *"směs koření"*, *"marináda"*) reads better. Verify split quantities remain clear.
    - Instructions stay complete, readable, and NOT overly shortened/telegraphed.
    - `ingredients` lines stay concise enough for 35% column width.
 4. **Czech Tone & Voice Calibration (Warm, Practical Home Cook):**
