@@ -33,6 +33,7 @@
 ]{geometry}
 \RequirePackage{enumitem}
 \RequirePackage{paracol}
+\RequirePackage{pict2e}
 
 % --- Color Palette (Single Restrained Accent) ---
 \RequirePackage{xcolor}
@@ -48,9 +49,67 @@
 \setkomafont{date}{\sffamily\small\color{black!55}}
 \setkomafont{publishers}{\normalfont\normalsize\color{black!75}}
 
+% --- Shared Cover & Chapter Divider Frame + Title Block ---
+\newcommand{\cookbook@drawpageframe}{%
+  \AddToHookNext{shipout/background}{%
+    \begingroup
+      \setlength{\unitlength}{1mm}%
+      \color{cookbookaccent}%
+      \linethickness{0.8pt}%
+      \put(30,-14){\line(1,0){150}}%
+      \put(30,-283){\line(1,0){150}}%
+      \put(14,-267){\line(0,1){237}}%
+      \put(196,-267){\line(0,1){237}}%
+      \qbezier(14,-30)(20.627,-30)(25.314,-25.314)%
+      \qbezier(25.314,-25.314)(30,-20.627)(30,-14)%
+      \qbezier(180,-14)(180,-20.627)(184.686,-25.314)%
+      \qbezier(184.686,-25.314)(189.373,-30)(196,-30)%
+      \qbezier(196,-267)(189.373,-267)(184.686,-271.686)%
+      \qbezier(184.686,-271.686)(180,-276.373)(180,-283)%
+      \qbezier(30,-283)(30,-276.373)(25.314,-271.686)%
+      \qbezier(25.314,-271.686)(20.627,-267)(14,-267)%
+    \endgroup
+  }%
+}
+
+\newcommand{\cookbook@drawtitleblock}[2]{%
+  \AddToHookNext{shipout/foreground}{%
+    \begingroup
+      \setlength{\unitlength}{1mm}%
+      \put(105,-132){\makebox(0,0){%
+        \parbox[c]{\textwidth}{%
+          \centering
+          {\sffamily\bfseries\Huge\color{cookbookaccent}#1\par}%
+          \nointerlineskip
+          \vspace{0.95\baselineskip}%
+          {\color{cookbookaccent!55}\rule{0.32\textwidth}{0.6pt}\par}%
+          \if\relax\detokenize\expandafter{#2}\relax\else
+            \nointerlineskip
+            \vspace{1.15\baselineskip}%
+            \parbox{0.78\textwidth}{%
+              \centering\normalfont\large\itshape\color{black!70}%
+              #2%
+            }\par
+          \fi
+        }%
+      }}%
+    \endgroup
+  }%
+}
+
+% --- Editorial Book Cover ---
+\newcommand{\makecookbookcover}{%
+  \thispagestyle{empty}%
+  \cookbook@drawpageframe
+  \cookbook@drawtitleblock{\@title}{\@subtitle}%
+  \null
+  \clearpage
+}
+
 % --- Title-Page-Style Cuisine Chapter Dividers ---
 \newif\ifcookbook@dividerpage
 \let\cookbook@chapterflavor\@empty
+\let\cookbook@tmpflavor\@empty
 \newcommand{\chapterflavortext}[1]{\gdef\cookbook@chapterflavor{#1}}
 
 \renewcommand*{\chapterheadstartvskip}{\vspace*{1.5\baselineskip}}
@@ -63,23 +122,11 @@
   \else
     \global\cookbook@dividerpagetrue
     \thispagestyle{empty}%
-    \vspace*{\stretch{1}}%
-    {\centering
-      {\sffamily\bfseries\Huge\color{cookbookaccent}#3\par}%
-      \nointerlineskip
-      \vspace{0.95\baselineskip}%
-      {\color{cookbookaccent!55}\rule{0.32\linewidth}{0.6pt}\par}%
-      \ifx\cookbook@chapterflavor\@empty\else
-        \nointerlineskip
-        \vspace{1.15\baselineskip}%
-        \parbox{0.78\linewidth}{%
-          \centering\normalfont\large\itshape\color{black!70}%
-          \cookbook@chapterflavor
-        }\par
-      \fi
-    }%
+    \global\let\cookbook@tmpflavor\cookbook@chapterflavor
     \global\let\cookbook@chapterflavor\@empty
-    \vspace*{\stretch{1.35}}%
+    \cookbook@drawpageframe
+    \cookbook@drawtitleblock{#3}{\cookbook@tmpflavor}%
+    \null\par
   \fi
 }
 
