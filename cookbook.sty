@@ -1,34 +1,64 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{cookbook}[2026/12/21 Core editorial styling for Project Cookbook]
+\ProvidesPackage{cookbook}[2026/12/23 Core editorial styling for Project Cookbook]
 
-% --- Engine Guard (LuaLaTeX Only) ---
+%-------------------------------------------------------------------------------
+% Engine guard: LuaLaTeX only
+%-------------------------------------------------------------------------------
 \RequirePackage{iftex}
 \RequireLuaTeX
 
-% --- Language & Typography (LuaLaTeX) ---
+%-------------------------------------------------------------------------------
+% Required packages (exact order, hyperref loaded LAST)
+%-------------------------------------------------------------------------------
 \RequirePackage[czech]{babel}
 \RequirePackage{fontspec}
 \RequirePackage[nopatch=item]{microtype}
+\RequirePackage[a4paper, top=20mm, bottom=22mm, left=20mm, right=20mm]{geometry}
+\RequirePackage{enumitem}
+\RequirePackage{paracol}
+\RequirePackage{pict2e}
+\RequirePackage{xcolor}
+\RequirePackage[automark]{scrlayer-scrpage}
+\RequirePackage[
+  unicode,
+  colorlinks=true,
+  linkcolor=cookbookaccent,
+  urlcolor=cookbookaccent,
+  citecolor=cookbookaccent,
+  pdfborder={0 0 0}
+]{hyperref}
 
+%-------------------------------------------------------------------------------
+% Color palette (single editorial accent)
+%-------------------------------------------------------------------------------
+\definecolor{cookbookaccent}{HTML}{8C3B2B}
+
+%-------------------------------------------------------------------------------
+% Typography (LuaLaTeX + fontspec)
+%-------------------------------------------------------------------------------
 \IfFontExistsTF{TeX Gyre Pagella}{%
   \setmainfont{TeX Gyre Pagella}%
 }{%
   \setmainfont{Latin Modern Roman}%
 }
+\linespread{1.08}
+
 \IfFontExistsTF{TeX Gyre Heros}{%
   \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]%
 }{%
   \setsansfont{Latin Modern Sans}[Scale=MatchLowercase]%
 }
+
+% Display / title font: Playwrite IE (fallback: file -> bold sans)
 \IfFontExistsTF{Playwrite IE}{%
-  \newfontfamily\cookbook@titlefont{Playwrite IE}[%
+  \newfontfamily\cookbook@titlefont{Playwrite IE}[
     BoldFont=*,
     ItalicFont=*,
     BoldItalicFont=*
   ]%
 }{%
   \IfFontExistsTF{PlaywriteIE-Regular.ttf}{%
-    \newfontfamily\cookbook@titlefont{PlaywriteIE-Regular.ttf}[%
+    \newfontfamily\cookbook@titlefont{PlaywriteIE-Regular.ttf}[
       BoldFont=*,
       ItalicFont=*,
       BoldItalicFont=*
@@ -38,83 +68,55 @@
   }%
 }
 
-\linespread{1.08}
-
-% --- Page Geometry, Lists, Columns & Vector Frame ---
-\RequirePackage[
-  a4paper,
-  top=20mm,
-  bottom=22mm,
-  left=20mm,
-  right=20mm
-]{geometry}
-\RequirePackage{enumitem}
-\RequirePackage{paracol}
-\RequirePackage{pict2e}
-
-% --- Color Palette (Single Restrained Accent) ---
-\RequirePackage{xcolor}
-\definecolor{cookbookaccent}{HTML}{8C3B2B}
-
-% --- KOMA-Script Editorial Headings & Title Styling ---
-\setkomafont{disposition}{\sffamily\bfseries}
-\setkomafont{chapter}{\normalfont\huge\cookbook@titlefont\color{cookbookaccent}}
-\addtokomafont{section}{\color{cookbookaccent}}
-\setkomafont{title}{\sffamily\bfseries\Huge\color{cookbookaccent}}
-\setkomafont{subtitle}{\normalfont\large\itshape\color{black!70}}
-\setkomafont{author}{\sffamily\large\color{black!80}}
-\setkomafont{date}{\sffamily\small\color{black!55}}
-\setkomafont{publishers}{\normalfont\normalsize\color{black!75}}
-
-% --- Shared Cover & Chapter Divider Frame + Title Block ---
+%-------------------------------------------------------------------------------
+% Pure pict2e cover & chapter divider geometry (A4: 210x297 mm, twoside-safe)
+%-------------------------------------------------------------------------------
 \newcommand{\cookbook@drawpageframe}{%
   \AddToHookNext{shipout/background}{%
-    \begingroup
-      \setlength{\unitlength}{1mm}%
+    \setlength{\unitlength}{1mm}%
+    \begin{picture}(0,0)%
       \color{cookbookaccent}%
       \linethickness{0.8pt}%
+      % Straight border edges (14mm inset, 16mm concave corner radius)
       \put(30,-14){\line(1,0){150}}%
       \put(30,-283){\line(1,0){150}}%
-      \put(14,-267){\line(0,1){237}}%
-      \put(196,-267){\line(0,1){237}}%
-      \qbezier(14,-30)(20.627,-30)(25.314,-25.314)%
-      \qbezier(25.314,-25.314)(30,-20.627)(30,-14)%
-      \qbezier(180,-14)(180,-20.627)(184.686,-25.314)%
-      \qbezier(184.686,-25.314)(189.373,-30)(196,-30)%
-      \qbezier(196,-267)(189.373,-267)(184.686,-271.686)%
-      \qbezier(184.686,-271.686)(180,-276.373)(180,-283)%
-      \qbezier(30,-283)(30,-276.373)(25.314,-271.686)%
-      \qbezier(25.314,-271.686)(20.627,-267)(14,-267)%
-    \endgroup
+      \put(14,-30){\line(0,-1){237}}%
+      \put(196,-30){\line(0,-1){237}}%
+      % Concave quarter-circle corners
+      \put(14,-14){\arc[-90,0]{16}}%
+      \put(196,-14){\arc[180,270]{16}}%
+      \put(14,-283){\arc[0,90]{16}}%
+      \put(196,-283){\arc[90,180]{16}}%
+    \end{picture}%
   }%
 }
 
 \newcommand{\cookbook@drawtitleblock}[2]{%
   \AddToHookNext{shipout/foreground}{%
-    \begingroup
-      \setlength{\unitlength}{1mm}%
-      \put(105,-132){\makebox(0,0){%
+    \setlength{\unitlength}{1mm}%
+    \begin{picture}(0,0)%
+      \put(105,-132){\makebox(0,0)[c]{%
         \parbox[c]{\textwidth}{%
           \centering
-          {\normalfont\cookbook@titlefont\Huge\color{cookbookaccent}#1\par}%
-          \nointerlineskip
-          \vspace{0.95\baselineskip}%
+          {\cookbook@titlefont\Huge\color{cookbookaccent}#1\par}%
+          \vspace{1.0\baselineskip}%
           {\color{cookbookaccent!55}\rule{0.32\textwidth}{0.6pt}\par}%
-          \if\relax\detokenize\expandafter{#2}\relax\else
-            \nointerlineskip
-            \vspace{1.15\baselineskip}%
+          \if\relax\detokenize{#2}\relax\else
+            \vspace{1.2\baselineskip}%
             \parbox{0.82\textwidth}{%
-              \centering\normalfont\cookbook@titlefont\normalsize\linespread{1.35}\selectfont\color{black!70}%
-              #2%
-            }\par
+              \centering
+              \cookbook@titlefont\normalsize\linespread{1.35}\selectfont\color{black!70}#2\par
+            }%
           \fi
         }%
       }}%
-    \endgroup
+    \end{picture}%
   }%
 }
 
-% --- Editorial Book Cover ---
+%-------------------------------------------------------------------------------
+% Cover page
+%-------------------------------------------------------------------------------
 \newcommand{\makecookbookcover}{%
   \thispagestyle{empty}%
   \cookbook@drawpageframe
@@ -123,70 +125,95 @@
   \clearpage
 }
 
-% --- Title-Page-Style Cuisine Chapter Dividers ---
-\newif\ifcookbook@dividerpage
-\let\cookbook@chapterflavor\@empty
-\let\cookbook@tmpflavor\@empty
-\let\cookbook@recipegroup\@empty
+%-------------------------------------------------------------------------------
+% Chapter dividers, flavor text & side-dish group state
+%-------------------------------------------------------------------------------
+\newcommand{\cookbook@chapterflavor}{}
 \newcommand{\chapterflavortext}[1]{\gdef\cookbook@chapterflavor{#1}}
+
+\newcommand{\cookbook@recipegroup}{}
 \newcommand{\recipegroup}[1]{\gdef\cookbook@recipegroup{#1}}
 
-\renewcommand*{\chapterheadstartvskip}{\vspace*{1.5\baselineskip}}
-\renewcommand*{\chapterformat}{\thechapter\autodot\enskip}
+\KOMAoptions{chapterprefix=false}
+\renewcommand*{\chapterheadstartvskip}{}
+\renewcommand*{\chapterheadendvskip}{\clearpage}
 
 \renewcommand*{\chapterlinesformat}[3]{%
-  \if\relax\detokenize{#2}\relax
-    \global\cookbook@dividerpagefalse
-    #3\par
+  \ifx\relax#2\relax
+    % Unnumbered chapters (e.g. OBSAH)
+    {\raggedright\cookbook@titlefont\huge\color{cookbookaccent}#3\par}%
   \else
-    \global\cookbook@dividerpagetrue
+    % Numbered cuisine chapter dividers
+    \gdef\cookbook@recipegroup{}%
     \thispagestyle{empty}%
-    \global\let\cookbook@tmpflavor\cookbook@chapterflavor
-    \global\let\cookbook@chapterflavor\@empty
-    \global\let\cookbook@recipegroup\@empty
     \cookbook@drawpageframe
-    \cookbook@drawtitleblock{#3}{\cookbook@tmpflavor}%
-    \null\par
+    \edef\cookbook@currentflavor{\unexpanded\expandafter{\cookbook@chapterflavor}}%
+    \gdef\cookbook@chapterflavor{}%
+    \expandafter\cookbook@drawtitleblock\expandafter{#3}\expandafter{\cookbook@currentflavor}%
+    \null
   \fi
 }
 
-\renewcommand*{\chapterheadendvskip}{%
-  \ifcookbook@dividerpage
-    \global\cookbook@dividerpagefalse
-    \clearpage
-  \else
-    \vspace*{1.5\baselineskip}%
-  \fi
+%-------------------------------------------------------------------------------
+% Table of Contents (OBSAH)
+%-------------------------------------------------------------------------------
+\renewcaptionname{czech}{\contentsname}{OBSAH}
+\setkomafont{chapter}{\normalfont\huge\cookbook@titlefont\color{cookbookaccent}}
+
+\RedeclareSectionCommand[
+  tocnumwidth=0pt,
+  tocindent=0pt,
+  tocpagenumberbox=\@gobble
+]{chapter}
+
+\renewcommand*{\addchaptertocentry}[2]{%
+  \addtocentrydefault{chapter}{}{\texorpdfstring{\protect\MakeUppercase{#2}}{#2}}%
 }
 
-% --- Synced Two-Column Recipe Environments ---
+\RedeclareSectionCommand[
+  tocnumwidth=0pt,
+  tocindent=1.5em,
+  toclinefill=\TOCLineLeaderFill
+]{section}
+
+\BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
+\AfterTOCHead[toc]{\thispagestyle{empty}}
+\AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
+
+%-------------------------------------------------------------------------------
+% Recipe counters & Option 1A step-level row-sync environments
+%-------------------------------------------------------------------------------
 \newcounter{recipephase}
-\newcommand{\cookbook@phasename}{}
+\newcounter{recipestepnum}[recipephase]
+\globalcounter{recipephase}
+\globalcounter{recipestepnum}
 
+\newcommand{\cookbook@phasename}{}
 \newcommand{\cookbook@phaseheading}{%
-  \noindent{\sffamily\bfseries\normalsize\color{cookbookaccent}%
-    \therecipephase\enspace\cookbook@phasename\par}%
+  \noindent{\sffamily\bfseries\normalsize\color{cookbookaccent}\therecipephase\enskip\cookbook@phasename\par}%
   \nopagebreak[4]%
   \vspace{0.2\baselineskip}%
 }
 
 \newenvironment{recipe}[3]{%
+  \cleardoubleevenemptypage
   \setcounter{recipephase}{0}%
-  \par\noindent
+  \setcounter{recipestepnum}{0}%
   \phantomsection
   \addcontentsline{toc}{section}{\texorpdfstring{\protect\MakeUppercase{#1}}{#1}}%
-  {\normalfont\cookbook@titlefont\Large\raggedright\color{cookbookaccent}\MakeUppercase{#1}\par}%
-  \if\relax\detokenize{#2}\relax\else
-    \vspace{0.2\baselineskip}%
-    \noindent{\sffamily\small\color{black!60}Energetická hodnota: #2\par}%
-  \fi
-  \vspace{0.35\baselineskip}%
+  {\noindent\cookbook@titlefont\Large\raggedright\color{cookbookaccent}\MakeUppercase{#1}\par}%
+  \vspace{0.25\baselineskip}%
+  \noindent{\sffamily\small\color{black!60}Energetická hodnota: #2\par}%
+  \vspace{0.4\baselineskip}%
   \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
-  \if\relax\detokenize{#3}\relax\else
-    \vspace{0.4\baselineskip}%
+  \def\cookbook@preamble{#3}%
+  \ifx\cookbook@preamble\@empty
+    \vspace{0.55\baselineskip}%
+  \else
+    \vspace{0.55\baselineskip}%
     \noindent #3\par
+    \vspace{0.75\baselineskip}%
   \fi
-  \vspace{0.6\baselineskip}%
   \columnratio{0.40}%
   \setlength{\columnsep}{18pt}%
   \begin{paracol}{2}%
@@ -202,18 +229,29 @@
   \clearpage
 }
 
-\newenvironment{recipestep}[1]{%
+\newenvironment{recipephase}[1]{%
   \def\cookbook@phasename{#1}%
   \stepcounter{recipephase}%
   \ifnum\value{recipephase}=1
-    \par\nobreak\vskip 0.3\baselineskip
+    \par\nopagebreak[4]\vspace{0.35\baselineskip}%
   \else
-    \par\vspace{0.55\baselineskip}%
+    \par\vspace{1.05\baselineskip}%
   \fi
   \begin{paracol}{2}%
     \cookbook@phaseheading
+    \switchcolumn[1]%
+    \cookbook@phaseheading
 }{%
   \end{paracol}%
+}
+
+\newenvironment{recipestep}{%
+  \switchcolumn[0]*%
+  \ifnum\value{recipestepnum}>0
+    \vspace{0.55\baselineskip}%
+  \fi
+}{%
+  \par
 }
 
 \newenvironment{ingredients}{%
@@ -225,28 +263,32 @@
     parsep=0pt,
     topsep=0pt,
     partopsep=0pt,
-    before=\small\raggedright
+    before=\raggedright
   ]%
 }{%
   \end{itemize}%
 }
 
-\AddToHook{env/steps/before}{\switchcolumn[1]}
-
-\newenvironment{steps}{%
-  \cookbook@phaseheading
-  \begin{enumerate}[%
-    leftmargin=*,
-    label=\textcolor{cookbookaccent}{\sffamily\bfseries\therecipephase.\arabic*},
-    labelsep=0.55em,
-    itemsep=0.2\baselineskip,
+\newenvironment{step}{%
+  \switchcolumn[1]%
+  \ifnum\value{recipestepnum}>0
+    \vspace{0.55\baselineskip}%
+  \fi
+  \stepcounter{recipestepnum}%
+  \begin{itemize}[%
+    labelwidth=1.85em,
+    labelsep=0.5em,
+    leftmargin=!,
+    align=left,
+    label=\textcolor{cookbookaccent}{\sffamily\bfseries\therecipephase.\therecipestepnum},
+    itemsep=0pt,
     parsep=0pt,
     topsep=0pt,
-    partopsep=0pt,
-    before=\small
+    partopsep=0pt
   ]%
+  \item
 }{%
-  \end{enumerate}%
+  \end{itemize}%
 }
 
 \newcommand{\recipetip}[1]{%
@@ -257,36 +299,14 @@
   \noindent{\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
 }
 
-% --- Running Headers, Footers & TOC Pagination ---
-\RequirePackage[automark]{scrlayer-scrpage}
+%-------------------------------------------------------------------------------
+% Running headers & page numbers (twoside, outer corner)
+%-------------------------------------------------------------------------------
 \automark{chapter}
 \renewcommand*{\chaptermarkformat}{}
 \clearpairofpagestyles
-\ihead{\leftmark\ifx\cookbook@recipegroup\@empty\else\enspace–\enspace\cookbook@recipegroup\fi}
+\ohead{\leftmark\ifx\cookbook@recipegroup\@empty\else\enspace–\enspace\cookbook@recipegroup\fi}
 \cfoot*{\pagemark}
 \pagestyle{scrheadings}
-
-\renewcaptionname{czech}{\contentsname}{OBSAH}
-\RedeclareSectionCommand[%
-  tocnumwidth=0pt,
-  tocindent=0pt,
-  tocpagenumberbox=\@gobble
-]{chapter}
-\renewcommand*{\addchaptertocentry}[2]{%
-  \addtocentrydefault{chapter}{}{\texorpdfstring{\protect\MakeUppercase{#2}}{#2}}%
-}
-
-\BeforeTOCHead[toc]{\clearpage\pagestyle{empty}}
-\AfterTOCHead[toc]{\thispagestyle{empty}}
-\AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
-
-% --- Hyperlinks (Loaded Last) ---
-\RequirePackage[
-  pdfusetitle,
-  colorlinks=true,
-  linkcolor=black,
-  urlcolor=cookbookaccent,
-  citecolor=cookbookaccent
-]{hyperref}
 
 \endinput
