@@ -42,6 +42,7 @@
   \setmainfont{Latin Modern Roman}%
 }
 \linespread{1.08}
+\raggedbottom
 
 \IfFontExistsTF{TeX Gyre Heros}{%
   \setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]%
@@ -134,6 +135,8 @@
 \newcommand{\cookbook@recipegroup}{}
 \newcommand{\recipegroup}[1]{\gdef\cookbook@recipegroup{#1}}
 
+\newcommand{\cookbook@drawtitleblock@swap}[2]{\cookbook@drawtitleblock{#2}{#1}}
+
 \KOMAoptions{chapterprefix=false}
 \renewcommand*{\chapterheadstartvskip}{}
 \renewcommand*{\chapterheadendvskip}{\clearpage}
@@ -147,9 +150,9 @@
     \gdef\cookbook@recipegroup{}%
     \thispagestyle{empty}%
     \cookbook@drawpageframe
-    \edef\cookbook@currentflavor{\unexpanded\expandafter{\cookbook@chapterflavor}}%
+    \let\cookbook@currentflavor\cookbook@chapterflavor
     \gdef\cookbook@chapterflavor{}%
-    \expandafter\cookbook@drawtitleblock\expandafter{#3}\expandafter{\cookbook@currentflavor}%
+    \expandafter\cookbook@drawtitleblock@swap\expandafter{\cookbook@currentflavor}{#3}%
     \null
   \fi
 }
@@ -181,18 +184,28 @@
 \AfterStartingTOC[toc]{\clearpage\pagestyle{scrheadings}}
 
 %-------------------------------------------------------------------------------
-% Recipe counters & Option 1A step-level row-sync environments
+% Recipe counters & Option 1A atomic step-level row-sync environments
 %-------------------------------------------------------------------------------
 \newcounter{recipephase}
 \newcounter{recipestepnum}[recipephase]
-\globalcounter{recipephase}
-\globalcounter{recipestepnum}
+
+\newsavebox{\cookbook@ingbox}
+\newsavebox{\cookbook@stepbox}
+\newif\ifcookbook@hasing
+\newlength{\cookbook@colsep}
+\newlength{\cookbook@leftcolwidth}
+\newlength{\cookbook@rightcolwidth}
 
 \newcommand{\cookbook@phasename}{}
-\newcommand{\cookbook@phaseheading}{%
-  \noindent{\sffamily\bfseries\normalsize\color{cookbookaccent}\therecipephase\enskip\cookbook@phasename\par}%
-  \nopagebreak[4]%
-  \vspace{0.2\baselineskip}%
+
+\newcommand{\cookbook@stepdivider}{%
+  \cleaders\vbox to 10pt{%
+    \vss
+    \hbox to \textwidth{%
+      {\color{black!18}\xleaders\hbox to 6pt{\hss\rule{3pt}{0.4pt}\hss}\hfill}%
+    }%
+    \vss
+  }\vskip 10.5pt
 }
 
 \newenvironment{recipe}[3]{%
@@ -214,17 +227,22 @@
     \noindent #3\par
     \vspace{0.75\baselineskip}%
   \fi
-  \columnratio{0.40}%
-  \setlength{\columnsep}{18pt}%
-  \begin{paracol}{2}%
-    \noindent{\sffamily\bfseries\large\color{cookbookaccent}Ingredience\par}%
+  \setlength{\cookbook@colsep}{18pt}%
+  \setlength{\cookbook@leftcolwidth}{\dimexpr 0.40\textwidth - 0.40\cookbook@colsep\relax}%
+  \setlength{\cookbook@rightcolwidth}{\dimexpr \textwidth - \cookbook@leftcolwidth - \cookbook@colsep\relax}%
+  \noindent
+  \begin{minipage}[t]{\cookbook@leftcolwidth}%
+    {\sffamily\bfseries\large\color{cookbookaccent}Ingredience\par}%
     \vspace{0.2\baselineskip}%
-    \noindent{\color{black!20}\rule{\linewidth}{0.4pt}}\par
-    \switchcolumn
-    \noindent{\sffamily\bfseries\large\color{cookbookaccent}Postup\par}%
+    {\color{black!20}\rule{\linewidth}{0.4pt}}%
+  \end{minipage}%
+  \hspace{\cookbook@colsep}%
+  \begin{minipage}[t]{\cookbook@rightcolwidth}%
+    {\sffamily\bfseries\large\color{cookbookaccent}Postup\par}%
     \vspace{0.2\baselineskip}%
-    \noindent{\color{black!20}\rule{\linewidth}{0.4pt}}\par
-  \end{paracol}%
+    {\color{black!20}\rule{\linewidth}{0.4pt}}%
+  \end{minipage}\par
+  \nopagebreak[4]%
 }{%
   \clearpage
 }
@@ -237,24 +255,45 @@
   \else
     \par\vspace{1.05\baselineskip}%
   \fi
-  \begin{paracol}{2}%
-    \cookbook@phaseheading
-    \switchcolumn[1]%
-    \cookbook@phaseheading
-}{%
-  \end{paracol}%
-}
-
-\newenvironment{recipestep}{%
-  \switchcolumn[0]*%
-  \ifnum\value{recipestepnum}>0
-    \vspace{0.55\baselineskip}%
-  \fi
+  \noindent
+  \begin{minipage}[t]{\cookbook@leftcolwidth}%
+    {\sffamily\bfseries\normalsize\color{cookbookaccent}\therecipephase\enskip\cookbook@phasename\par}%
+  \end{minipage}%
+  \hspace{\cookbook@colsep}%
+  \begin{minipage}[t]{\cookbook@rightcolwidth}%
+    {\sffamily\bfseries\normalsize\color{cookbookaccent}\therecipephase\enskip\cookbook@phasename\par}%
+  \end{minipage}\par
+  \nopagebreak[4]%
+  \vspace{0.35\baselineskip}%
+  \nopagebreak[4]%
 }{%
   \par
 }
 
+\newenvironment{recipestep}{%
+  \global\cookbook@hasingfalse
+  \global\setbox\cookbook@ingbox=\box\voidb@x
+  \global\setbox\cookbook@stepbox=\box\voidb@x
+}{%
+  \ifnum\value{recipestepnum}>1
+    \par\cookbook@stepdivider\nointerlineskip
+  \else
+    \par\nopagebreak[4]\nointerlineskip
+  \fi
+  \noindent
+  \ifcookbook@hasing
+    \usebox{\cookbook@ingbox}%
+  \else
+    \makebox[\cookbook@leftcolwidth][l]{}%
+  \fi
+  \hspace{\cookbook@colsep}%
+  \usebox{\cookbook@stepbox}\par
+}
+
 \newenvironment{ingredients}{%
+  \global\cookbook@hasingtrue
+  \begin{lrbox}{\@tempboxa}%
+  \begin{minipage}[t]{\cookbook@leftcolwidth}%
   \begin{itemize}[%
     leftmargin=*,
     label=\textcolor{cookbookaccent}{\textbullet},
@@ -267,14 +306,16 @@
   ]%
 }{%
   \end{itemize}%
+  \end{minipage}%
+  \end{lrbox}%
+  \global\setbox\cookbook@ingbox=\box\@tempboxa
 }
 
 \newenvironment{step}{%
-  \switchcolumn[1]%
-  \ifnum\value{recipestepnum}>0
-    \vspace{0.55\baselineskip}%
-  \fi
   \stepcounter{recipestepnum}%
+  \begin{lrbox}{\@tempboxa}%
+  \begin{minipage}[t]{\cookbook@rightcolwidth}%
+  \emergencystretch=1.5em%
   \begin{itemize}[%
     labelwidth=1.85em,
     labelsep=0.5em,
@@ -289,14 +330,19 @@
   \item
 }{%
   \end{itemize}%
+  \end{minipage}%
+  \end{lrbox}%
+  \global\setbox\cookbook@stepbox=\box\@tempboxa
 }
 
 \newcommand{\recipetip}[1]{%
   \par\medskip
-  \noindent{\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
-  \nopagebreak[4]%
-  \vspace{0.4\baselineskip}%
-  \noindent{\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
+  \noindent
+  \begin{minipage}{\linewidth}%
+    {\color{cookbookaccent!45}\rule{\linewidth}{0.5pt}}\par
+    \vspace{0.4\baselineskip}%
+    \noindent{\sffamily\bfseries\color{cookbookaccent}Tip:\enskip}#1\par
+  \end{minipage}\par
 }
 
 %-------------------------------------------------------------------------------
